@@ -276,12 +276,29 @@ services:
       - AUDIO_SLICER_FFMPEG_TIMEOUT_SECONDS=600
       - AUDIO_SLICER_FFPROBE_TIMEOUT_SECONDS=120
       - AUDIO_SLICER_MAX_CONCURRENT_JOBS=2
-      - AUDIO_SLICER_API_KEY=${AUDIO_SLICER_API_KEY:?AUDIO_SLICER_API_KEY must be set}
+      - AUDIO_SLICER_API_KEY=${AUDIO_SLICER_API_KEY:?Set AUDIO_SLICER_API_KEY in .env}
+      # Bounded video analysis reuses this internal FFmpeg service and API key.
+      - VIDEO_PROCESSOR_MAX_UPLOAD_BYTES=52428800
+      - VIDEO_PROCESSOR_MAX_DURATION_SECONDS=3600
+      - VIDEO_PROCESSOR_MAX_WIDTH=3840
+      - VIDEO_PROCESSOR_MAX_HEIGHT=2160
+      - VIDEO_PROCESSOR_FRAME_INTERVAL_SECONDS=60
+      - VIDEO_PROCESSOR_MAX_FRAMES=12
+      - VIDEO_PROCESSOR_FRAME_MAX_WIDTH=1280
+      - VIDEO_PROCESSOR_FRAME_MAX_HEIGHT=720
+      - VIDEO_PROCESSOR_MAX_FRAME_BYTES=1048576
+      - VIDEO_PROCESSOR_MAX_CONCURRENT_JOBS=1
+      - VIDEO_PROCESSOR_FFMPEG_TIMEOUT_SECONDS=900
+      - VIDEO_PROCESSOR_FFPROBE_TIMEOUT_SECONDS=120
     volumes:
       - ./audioSlicer/work:/work
     mem_limit: 768m
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5).read()"]
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5).read()"
       interval: 30s
       timeout: 10s
       retries: 3

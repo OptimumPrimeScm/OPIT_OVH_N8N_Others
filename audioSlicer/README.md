@@ -1,6 +1,8 @@
-# CollabTeams Audio Slicer
+# CollabTeams Audio Slicer and Video Processor
 
 Internal HTTP service for preparing large audio files before they are sent to Whisper. FFmpeg and FFprobe live only in this container; n8n and Ollama do not need either executable.
+
+The same service prepares videos without running AI models itself: it probes the streams, extracts an audio-only track into Whisper-safe chunks, and produces a small deterministic set of timestamped JPEG frames for the existing vision model.
 
 ## API
 
@@ -9,10 +11,17 @@ Internal HTTP service for preparing large audio files before they are sent to Wh
 - `GET /v1/audio/jobs/{job_id}`: returns the job manifest.
 - `GET /v1/audio/jobs/{job_id}/chunks/{zero_based_index}`: streams one chunk.
 - `DELETE /v1/audio/jobs/{job_id}`: removes the temporary job immediately.
+- `POST /v1/video/analyze`: accepts an MP4, MOV, or WebM and creates bounded audio/frame artifacts.
+- `GET /v1/video/jobs/{job_id}`: returns the video job manifest.
+- `GET /v1/video/jobs/{job_id}/audio/{zero_based_index}`: streams one extracted audio chunk.
+- `GET /v1/video/jobs/{job_id}/frames/{zero_based_index}`: streams one sampled JPEG frame.
+- `DELETE /v1/video/jobs/{job_id}`: removes all temporary video artifacts.
 
 When `AUDIO_SLICER_API_KEY` is non-empty, every `/v1` request must include `X-Audio-Slicer-Key`. Health checks intentionally require no key.
 
 Files no larger than 8 MiB are returned unchanged as a one-chunk job. Larger files are normalized to mono, 16 kHz, 48 kbit/s MP3 and divided into ordered chunks. Each generated file is verified against the hard 8 MiB ceiling. If an encoded chunk exceeds the ceiling, the service automatically retries with more chunks.
+
+Video audio is always extracted and normalized, including for videos smaller than 8 MiB. Video uploads use separate duration, dimension, frame-count, upload-size, and concurrency ceilings. A video with no audio can still return frames; an audio-only WebM can still return audio chunks.
 
 The response contains paths rather than base64 audio. This allows n8n to download and transcribe one chunk at a time without retaining all audio slices in one execution item.
 
