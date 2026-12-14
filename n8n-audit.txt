@@ -1,0 +1,2011 @@
+Error tracking disabled because this release is older than 6 weeks.
+{
+  "Credentials Risk Report": {
+    "risk": "credentials",
+    "sections": [
+      {
+        "title": "Credentials not used in recently executed workflows",
+        "description": "These credentials are not used in recently executed workflows, i.e. workflows executed in the past 90 days. Keeping unused credentials in your instance is an unneeded security risk.",
+        "recommendation": "Consider deleting these credentials if you no longer need them.",
+        "location": [
+          {
+            "kind": "credential",
+            "id": "FW7CrvhCkCYbfqhc",
+            "name": "RAG API KEY"
+          },
+          {
+            "kind": "credential",
+            "id": "vIUruG04zUeL2IiJ",
+            "name": "Serenart SMTP"
+          },
+          {
+            "kind": "credential",
+            "id": "QmqgiWpKVwDvo4Hb",
+            "name": "SerenArt Invite Basic Auth"
+          },
+          {
+            "kind": "credential",
+            "id": "8ugel2wpfqYZzCSF",
+            "name": "Serenart Blob Download API KEY"
+          },
+          {
+            "kind": "credential",
+            "id": "uYvCpctWGqpXPnzw",
+            "name": "OPIT N8N Auth"
+          },
+          {
+            "kind": "credential",
+            "id": "5x1cRAH7oANXL7TX",
+            "name": "OPIT SMTP"
+          },
+          {
+            "kind": "credential",
+            "id": "vSza5r8URv3AyUSw",
+            "name": "Serenart Qdrant Basic Auth"
+          }
+        ]
+      }
+    ]
+  },
+  "Nodes Risk Report": {
+    "risk": "nodes",
+    "sections": [
+      {
+        "title": "Official risky nodes",
+        "description": "These nodes are part of n8n's official nodes and may be used to fetch and run any arbitrary code in the host system. This may lead to exploits such as remote code execution.",
+        "recommendation": "Consider reviewing the parameters in these nodes, replacing them with app nodes where possible, and not loading unneeded node types with the NODES_EXCLUDE environment variable. See: https://docs.n8n.io/hosting/configuration/environment-variables/",
+        "location": [
+          {
+            "kind": "node",
+            "workflowId": "YUzghFJN7Xig5AVq5OhyI",
+            "workflowName": "ResourceAnalyzer",
+            "nodeId": "d0415d5a-bb65-4744-95fc-96ceb14d60f1",
+            "nodeName": "NormalizeResources",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "YUzghFJN7Xig5AVq5OhyI",
+            "workflowName": "ResourceAnalyzer",
+            "nodeId": "4e898115-fb2a-4769-b6a2-9553b2275a1a",
+            "nodeName": "DetectType",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "YUzghFJN7Xig5AVq5OhyI",
+            "workflowName": "ResourceAnalyzer",
+            "nodeId": "94bbe80c-e23b-4e93-9685-c1fe7a6d2c83",
+            "nodeName": "DonwloadImageFile",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "YUzghFJN7Xig5AVq5OhyI",
+            "workflowName": "ResourceAnalyzer",
+            "nodeId": "dd91adee-0852-4342-a4e9-c705a97d209a",
+            "nodeName": "OllamaVision",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "KLrTP9vg5lOP66s2qthIe",
+            "workflowName": "CollabTeams_AITeam_QdrantReassignment",
+            "nodeId": "b561b38a-f97a-4ed0-8b7d-c789a7af56c1",
+            "nodeName": "ValidateRequest",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "KLrTP9vg5lOP66s2qthIe",
+            "workflowName": "CollabTeams_AITeam_QdrantReassignment",
+            "nodeId": "7508e477-8a80-410d-bb1d-603c5b72e1b7",
+            "nodeName": "CountSourceBefore",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "KLrTP9vg5lOP66s2qthIe",
+            "workflowName": "CollabTeams_AITeam_QdrantReassignment",
+            "nodeId": "8e39524b-fefb-4a08-8821-ebcc435eacf3",
+            "nodeName": "QdrantReassignment",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "KLrTP9vg5lOP66s2qthIe",
+            "workflowName": "CollabTeams_AITeam_QdrantReassignment",
+            "nodeId": "5bbd1727-e254-4f7b-a9d5-fcf5ca28aab0",
+            "nodeName": "CountSourceAfter",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "KLrTP9vg5lOP66s2qthIe",
+            "workflowName": "CollabTeams_AITeam_QdrantReassignment",
+            "nodeId": "a26ec411-9d99-42da-bebe-2e6ea72803b4",
+            "nodeName": "BuildResponse",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "8cvUmaqpgzYhmqrYDkwEx",
+            "workflowName": "FirstOllamaCall",
+            "nodeId": "cb921932-e59e-4cf9-9068-ebe062173dab",
+            "nodeName": "HTTP Request",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "b2db7af6-6df8-4ed8-a11d-c02b6e9144ac",
+            "nodeName": "DetectType",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "a8e52dcf-8596-4d60-856e-85405049a7b0",
+            "nodeName": "SendImageToMoondream",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "72a6cecd-45c7-444e-b8ab-190504b1b434",
+            "nodeName": "SplitAudio",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "086eca3a-9149-4c12-8b16-df66eae35040",
+            "nodeName": "ExpandAudioChunks",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "c089ee49-3b77-4ba3-96ef-9eb7f27f53b8",
+            "nodeName": "DownloadAudioChunk",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "1178b0d0-a4e7-4c7d-9aef-3d76e4f824ce",
+            "nodeName": "TranscribeAudioChunk",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "e711bdb0-1bf5-4bba-8c2b-e3132f016efc",
+            "nodeName": "NormalizeAudioChunkTranscript",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "1481cd21-8468-4497-85ba-55e709be697a",
+            "nodeName": "ConcatenateAudioTranscript",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "176cec87-c582-4944-9e33-6ded13755669",
+            "nodeName": "CleanupAudioSplitJob",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "289b3b3f-01a4-4bb2-91eb-129d081fc4c0",
+            "nodeName": "ReturnAudioTranscript",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "cc1b4959-9c69-4ee6-b693-53c6d767ff8b",
+            "nodeName": "SendDocumentToParser",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "ae502679-ca35-4fd5-b9a0-a6cf5fe21bba",
+            "nodeName": "AnalyzeVideo",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "a1753922-331d-44c6-aed4-97b20dd01998",
+            "nodeName": "ExpandVideoArtifacts",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "8174522e-004f-4c3b-bb68-64f122afc27d",
+            "nodeName": "DownloadVideoAudioArtifact",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "4876b143-4fe8-4b22-be90-9ee6deed2763",
+            "nodeName": "TranscribeVideoAudioArtifact",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "504ea7e0-9620-40aa-b015-38a280139267",
+            "nodeName": "NormalizeVideoAudioResult",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "96bb1f93-265d-40ae-b2f4-aea6b77a54cc",
+            "nodeName": "DownloadVideoFrameArtifact",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "9b92cd24-8705-40e5-979b-a2cd9e3c39bf",
+            "nodeName": "DescribeVideoFrame",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "f1c21ce2-3513-44d2-a90f-a9da5d68a31c",
+            "nodeName": "AggregateVideoAnalysis",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "78ddc731-c1f1-402d-91df-9efda864ce0f",
+            "nodeName": "CleanupVideoJob",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "cbec7130-c069-443e-a202-07b57cfc6c38",
+            "nodeName": "ReturnVideoAnalysis",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "a9c01847-b506-4302-b990-9dd4c9eaeb78",
+            "nodeName": "ReturnImageDescription",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Bi41mVUVXwXfo2xVjXfR8",
+            "workflowName": "CollabTeams_ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "4c7080dd-000b-46a8-8d15-7a350101290a",
+            "nodeName": "ReturnDocumentDescription",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "2l3uD-hERwzEhnO2c3Y8Y",
+            "workflowName": "Serenart Members Invitations",
+            "nodeId": "d5ed033b-d191-4711-80ab-b320e7039a61",
+            "nodeName": "Validate Input",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "2l3uD-hERwzEhnO2c3Y8Y",
+            "workflowName": "Serenart Members Invitations",
+            "nodeId": "619b69a4-f263-4238-8abe-0f30af1ce2c1",
+            "nodeName": "Expand — One Item per Invitation",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "2l3uD-hERwzEhnO2c3Y8Y",
+            "workflowName": "Serenart Members Invitations",
+            "nodeId": "8b7a7f26-b686-4cac-ad35-50462b25a076",
+            "nodeName": "Build Email HTML",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "2l3uD-hERwzEhnO2c3Y8Y",
+            "workflowName": "Serenart Members Invitations",
+            "nodeId": "673d0bcc-fcde-42d2-9bf4-afbffbcc3e8d",
+            "nodeName": "Aggregate Results",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "RDT5BkQDHPi0ialr",
+            "workflowName": "CollabTeams Members Invitations",
+            "nodeId": "bf553cba-8c5f-48fe-914d-dd3d857f57aa",
+            "nodeName": "Validate Input",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "RDT5BkQDHPi0ialr",
+            "workflowName": "CollabTeams Members Invitations",
+            "nodeId": "1b512a74-053b-45d1-8d9c-0a409ad6b05b",
+            "nodeName": "Expand — One Item per Invitation",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "RDT5BkQDHPi0ialr",
+            "workflowName": "CollabTeams Members Invitations",
+            "nodeId": "3d5f4f53-954c-4b89-8a3c-69b0fe3417e7",
+            "nodeName": "Build Email HTML",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "RDT5BkQDHPi0ialr",
+            "workflowName": "CollabTeams Members Invitations",
+            "nodeId": "92a181dd-eb0e-480b-ad21-949293744f84",
+            "nodeName": "Aggregate Results",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "S0hCsOva0M7gGcZonxnW1",
+            "workflowName": "CollabTeams Translate",
+            "nodeId": "cc8d9c5c-976f-45ce-be16-3ab266ce4c0e",
+            "nodeName": "Translate Payload",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "S0hCsOva0M7gGcZonxnW1",
+            "workflowName": "CollabTeams Translate",
+            "nodeId": "51cae573-7023-4123-9e3b-960de8dd1890",
+            "nodeName": "Callback Team Translation Status",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "S0hCsOva0M7gGcZonxnW1",
+            "workflowName": "CollabTeams Translate",
+            "nodeId": "71671fb2-be9f-453f-8036-9651bd998c6e",
+            "nodeName": "Return Translations",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "1rr6LHRgmoblxCSr2Xh-O",
+            "workflowName": "OPIT Newsletter Subscription Confirmation",
+            "nodeId": "8203eb4e-9ad9-4ea3-bb67-0d834651813b",
+            "nodeName": "Validate Input",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "1rr6LHRgmoblxCSr2Xh-O",
+            "workflowName": "OPIT Newsletter Subscription Confirmation",
+            "nodeId": "eca3bb88-00ad-47ad-9475-90c4e2ed7cd9",
+            "nodeName": "Prepare Localized Email",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "1rr6LHRgmoblxCSr2Xh-O",
+            "workflowName": "OPIT Newsletter Subscription Confirmation",
+            "nodeId": "0221200c-d07d-4026-a97b-2a7cdca2cfa5",
+            "nodeName": "Build Email HTML",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "1rr6LHRgmoblxCSr2Xh-O",
+            "workflowName": "OPIT Newsletter Subscription Confirmation",
+            "nodeId": "0307dfa1-70c9-41e4-99db-51339c26970d",
+            "nodeName": "Build Delivery Result",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "Q9XIuPVKXEEbMLyPczFbR",
+            "workflowName": "OllamaProxy",
+            "nodeId": "42ac27ea-d915-4cb5-92b2-2b4fd03f57a2",
+            "nodeName": "OllamaRedirect",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "rjELee72ecld4BiypARVw",
+            "workflowName": "Serenart AITeamDocsQuery",
+            "nodeId": "4a6260e6-4052-4905-8c44-78606f06ddb7",
+            "nodeName": "ValidateInput",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "rjELee72ecld4BiypARVw",
+            "workflowName": "Serenart AITeamDocsQuery",
+            "nodeId": "3ec8c741-c404-4b7b-aafb-7e531242a7aa",
+            "nodeName": "BuildContext",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "rjELee72ecld4BiypARVw",
+            "workflowName": "Serenart AITeamDocsQuery",
+            "nodeId": "ee0c8df1-2710-45d7-8940-30bf368349e5",
+            "nodeName": "FormatResponse",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "rjELee72ecld4BiypARVw",
+            "workflowName": "Serenart AITeamDocsQuery",
+            "nodeId": "b0f34dd3-54db-4c06-9e99-36654a8038fe",
+            "nodeName": "QdrantSearch",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "rjELee72ecld4BiypARVw",
+            "workflowName": "Serenart AITeamDocsQuery",
+            "nodeId": "3aa5f39e-f394-4e29-87dd-bc9ad2a3e864",
+            "nodeName": "EmbedQuestion",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "rjELee72ecld4BiypARVw",
+            "workflowName": "Serenart AITeamDocsQuery",
+            "nodeId": "2a382f0e-d04d-4e29-b5c1-34de3f731907",
+            "nodeName": "HTTP Request",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "-Jk83-7sJB-FcCo49wmFK",
+            "workflowName": "OPIT Quotation Email Delivery",
+            "nodeId": "e3239564-74c6-49c4-baf8-8817c78a92bf",
+            "nodeName": "Validate Input",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "-Jk83-7sJB-FcCo49wmFK",
+            "workflowName": "OPIT Quotation Email Delivery",
+            "nodeId": "b49fbe71-a261-40d6-8393-d1b51dfd7242",
+            "nodeName": "Prepare Localized Quotation",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "-Jk83-7sJB-FcCo49wmFK",
+            "workflowName": "OPIT Quotation Email Delivery",
+            "nodeId": "0d50edba-31cd-43aa-80ab-cdffc282341f",
+            "nodeName": "Build Email HTML",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "-Jk83-7sJB-FcCo49wmFK",
+            "workflowName": "OPIT Quotation Email Delivery",
+            "nodeId": "b73fc812-c35f-4eac-ac34-c7de12521a8e",
+            "nodeName": "Build Delivery Result",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "N7lSlnS0VFDCE08M",
+            "workflowName": "Collab Teams Planner Task Refinement Vercel AI",
+            "nodeId": "2600e528-66be-4349-9f7b-6136f2ad4b4e",
+            "nodeName": "Validate Refinement Input",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "N7lSlnS0VFDCE08M",
+            "workflowName": "Collab Teams Planner Task Refinement Vercel AI",
+            "nodeId": "f6fb2280-b8c8-400b-a200-0fc3587ceed7",
+            "nodeName": "Build Bounded Context",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "N7lSlnS0VFDCE08M",
+            "workflowName": "Collab Teams Planner Task Refinement Vercel AI",
+            "nodeId": "4a6439c6-7314-4781-b155-57e33cab6f08",
+            "nodeName": "Refine with Vercel AI",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "N7lSlnS0VFDCE08M",
+            "workflowName": "Collab Teams Planner Task Refinement Vercel AI",
+            "nodeId": "a448022f-d0a3-4fed-b659-07b7412eaa87",
+            "nodeName": "Validate Structured Output",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "N7lSlnS0VFDCE08M",
+            "workflowName": "Collab Teams Planner Task Refinement Vercel AI",
+            "nodeId": "29c05d81-b7cd-4134-8ef9-fd3b71fa796d",
+            "nodeName": "Send Refinement Callback",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "nRTLYk3wg6RSJB6oOBP8v",
+            "workflowName": "Create Qdrant Collection",
+            "nodeId": "c2eafaa5-13df-40e0-9ad0-3a81750325f1",
+            "nodeName": "Create Collection",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "x9rR3aTNmj51YiOh",
+            "workflowName": "Check Qdrant Collection",
+            "nodeId": "04fb2de3-c601-4252-be60-59f9932d2a6a",
+            "nodeName": "Create Collection",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "XQPT7WzYXaVlR7xK",
+            "workflowName": "Collab Teams Assisted Team Creation Vercel AI",
+            "nodeId": "fede448b-8fc7-4da0-a75a-452d40ed49de",
+            "nodeName": "Validate Assisted Creation Input",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "XQPT7WzYXaVlR7xK",
+            "workflowName": "Collab Teams Assisted Team Creation Vercel AI",
+            "nodeId": "6201946f-ee6c-4517-99c0-2c3f16bd6996",
+            "nodeName": "Build Team Design Context",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "XQPT7WzYXaVlR7xK",
+            "workflowName": "Collab Teams Assisted Team Creation Vercel AI",
+            "nodeId": "31002850-ad59-4b1c-ac0f-a474c2a7f502",
+            "nodeName": "Design Team with Vercel AI",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "XQPT7WzYXaVlR7xK",
+            "workflowName": "Collab Teams Assisted Team Creation Vercel AI",
+            "nodeId": "396f1d92-99b9-450d-9869-532ffd9d7795",
+            "nodeName": "Validate Team Draft",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "XQPT7WzYXaVlR7xK",
+            "workflowName": "Collab Teams Assisted Team Creation Vercel AI",
+            "nodeId": "1e155968-cd76-4863-9781-a614948556e1",
+            "nodeName": "Send Team Draft Callback",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "XQPT7WzYXaVlR7xK",
+            "workflowName": "Collab Teams Assisted Team Creation Vercel AI",
+            "nodeId": "f628f510-f9fc-4d84-b137-527b1fc35d3f",
+            "nodeName": "Normalize Assisted Creation Failure",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "XQPT7WzYXaVlR7xK",
+            "workflowName": "Collab Teams Assisted Team Creation Vercel AI",
+            "nodeId": "74421cd7-eb2a-4596-83c8-1672f5c520d8",
+            "nodeName": "Send Failure Callback",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "e90GVdNeXPOKKsMH",
+            "workflowName": "ResourceAnalyzerOmni_Original",
+            "nodeId": "945b61d1-70f5-4581-bf8b-b42796cc3b24",
+            "nodeName": "NormalizeResources",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "e90GVdNeXPOKKsMH",
+            "workflowName": "ResourceAnalyzerOmni_Original",
+            "nodeId": "e7939d72-4319-4b46-8731-088608f2d62d",
+            "nodeName": "DetectType",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "e90GVdNeXPOKKsMH",
+            "workflowName": "ResourceAnalyzerOmni_Original",
+            "nodeId": "8e87da73-7c3d-43b0-ba0b-5b310b1b64fa",
+            "nodeName": "DonwloadImageFile",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "e90GVdNeXPOKKsMH",
+            "workflowName": "ResourceAnalyzerOmni_Original",
+            "nodeId": "4a3286f3-7b41-4608-9995-c4fc2a065e67",
+            "nodeName": "OllamaVision",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "e90GVdNeXPOKKsMH",
+            "workflowName": "ResourceAnalyzerOmni_Original",
+            "nodeId": "314f20a0-09bd-4608-ab2d-01c376ad2a48",
+            "nodeName": "DonwloadImageFile1",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "e90GVdNeXPOKKsMH",
+            "workflowName": "ResourceAnalyzerOmni_Original",
+            "nodeId": "3947db56-4d6f-4e22-98da-e89d8f3b4c79",
+            "nodeName": "OllamaVision1",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "wCBviH-F_jqxpDXwTTzq9",
+            "workflowName": "OPIT Scheduled Consultation Email Delivery",
+            "nodeId": "0d08b02d-505b-4fc2-a0fc-d29f00e8798c",
+            "nodeName": "Validate Input",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "wCBviH-F_jqxpDXwTTzq9",
+            "workflowName": "OPIT Scheduled Consultation Email Delivery",
+            "nodeId": "c6764e55-9bb9-479d-8476-f7c283ce9cbb",
+            "nodeName": "Prepare Localized Consultation",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "wCBviH-F_jqxpDXwTTzq9",
+            "workflowName": "OPIT Scheduled Consultation Email Delivery",
+            "nodeId": "d274f9ff-fb79-4fa6-87b1-41709a053906",
+            "nodeName": "Build Email HTML",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "wCBviH-F_jqxpDXwTTzq9",
+            "workflowName": "OPIT Scheduled Consultation Email Delivery",
+            "nodeId": "e1b53fa4-bac0-4c73-899b-76376ddaf396",
+            "nodeName": "Build Delivery Result",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "lrzGVCBlpprc4vjf",
+            "workflowName": "CollabTeams_AITeam_DocsQuery Vercel AI",
+            "nodeId": "c374a218-6843-463f-bac3-ee95ea0118d1",
+            "nodeName": "ValidateInput",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "lrzGVCBlpprc4vjf",
+            "workflowName": "CollabTeams_AITeam_DocsQuery Vercel AI",
+            "nodeId": "b59236d8-a430-4b27-82a4-db0d87fc91f0",
+            "nodeName": "BuildContext",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "lrzGVCBlpprc4vjf",
+            "workflowName": "CollabTeams_AITeam_DocsQuery Vercel AI",
+            "nodeId": "e8ce5960-ccad-4b47-bcb3-99f3f5dc5049",
+            "nodeName": "FormatResponse",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "lrzGVCBlpprc4vjf",
+            "workflowName": "CollabTeams_AITeam_DocsQuery Vercel AI",
+            "nodeId": "f045edfc-2544-4568-9d95-057939d2d45c",
+            "nodeName": "QdrantSearch",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "lrzGVCBlpprc4vjf",
+            "workflowName": "CollabTeams_AITeam_DocsQuery Vercel AI",
+            "nodeId": "ae34e0d2-5e90-4494-990d-1d8013e862b4",
+            "nodeName": "EmbedQuestion",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "lrzGVCBlpprc4vjf",
+            "workflowName": "CollabTeams_AITeam_DocsQuery Vercel AI",
+            "nodeId": "af7f1af9-e441-450a-b957-bc268441cca0",
+            "nodeName": "Send it to LLM Model",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "WyYHjkl7yqgTURNwdgyQh",
+            "workflowName": "WhisperAPI",
+            "nodeId": "a8306c2b-41de-467e-983f-763cef3d42c3",
+            "nodeName": "Send to Whisper API",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "yJ--kGK43CyaoqEYoGjah",
+            "workflowName": "Collab Teams Planner Tasks",
+            "nodeId": "49dacfc4-1089-463a-8814-84e7ada6a956",
+            "nodeName": "Validate Input",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "yJ--kGK43CyaoqEYoGjah",
+            "workflowName": "Collab Teams Planner Tasks",
+            "nodeId": "eadaed84-609f-44cb-8575-35f9c6624e84",
+            "nodeName": "Build Interpretation Prompt",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "yJ--kGK43CyaoqEYoGjah",
+            "workflowName": "Collab Teams Planner Tasks",
+            "nodeId": "a2659ed5-9d78-4b42-8bc0-5767a0ff0e43",
+            "nodeName": "Interpret with Ollama",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "yJ--kGK43CyaoqEYoGjah",
+            "workflowName": "Collab Teams Planner Tasks",
+            "nodeId": "0e48201b-99c0-4142-830e-7089ab9a873c",
+            "nodeName": "Build Callback",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "yJ--kGK43CyaoqEYoGjah",
+            "workflowName": "Collab Teams Planner Tasks",
+            "nodeId": "dd31fc20-0e14-4dc4-b6af-38df1c9f21a2",
+            "nodeName": "Send Async Callback",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "otmaeS8l7In2JUxEGetqR",
+            "workflowName": "Collab Teams Planner Task Refinement",
+            "nodeId": "da0b5a66-539c-46c5-85fd-5abe161fa46a",
+            "nodeName": "Validate Refinement Input",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "otmaeS8l7In2JUxEGetqR",
+            "workflowName": "Collab Teams Planner Task Refinement",
+            "nodeId": "60c97aa2-86e9-49bd-bf69-67d6e81a4bfa",
+            "nodeName": "Build Bounded Context",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "otmaeS8l7In2JUxEGetqR",
+            "workflowName": "Collab Teams Planner Task Refinement",
+            "nodeId": "3e7e1e7a-de8a-41e0-acc5-25b064968b7c",
+            "nodeName": "Refine with Ollama",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "otmaeS8l7In2JUxEGetqR",
+            "workflowName": "Collab Teams Planner Task Refinement",
+            "nodeId": "1c18df15-ea6b-453d-bb03-32f3fe7300be",
+            "nodeName": "Validate Structured Output",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "otmaeS8l7In2JUxEGetqR",
+            "workflowName": "Collab Teams Planner Task Refinement",
+            "nodeId": "8e8a0a7f-b832-463f-93ff-2775ab615fcd",
+            "nodeName": "Send Refinement Callback",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "PoG9l5GBrP8G9yu2",
+            "workflowName": "Collab Teams Planner Task Refinement Ollama Cloud",
+            "nodeId": "c73879db-a673-4e2f-9fde-9b2a4978d5ea",
+            "nodeName": "Validate Refinement Input",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "PoG9l5GBrP8G9yu2",
+            "workflowName": "Collab Teams Planner Task Refinement Ollama Cloud",
+            "nodeId": "7082b0c9-bfb5-44a5-bc90-799067abaa06",
+            "nodeName": "Build Bounded Context",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "PoG9l5GBrP8G9yu2",
+            "workflowName": "Collab Teams Planner Task Refinement Ollama Cloud",
+            "nodeId": "c636faeb-dfb5-48db-929e-206577062996",
+            "nodeName": "Refine with Ollama",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "PoG9l5GBrP8G9yu2",
+            "workflowName": "Collab Teams Planner Task Refinement Ollama Cloud",
+            "nodeId": "e84b5c34-8601-4716-8d44-28b17f99ebb5",
+            "nodeName": "Validate Structured Output",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "PoG9l5GBrP8G9yu2",
+            "workflowName": "Collab Teams Planner Task Refinement Ollama Cloud",
+            "nodeId": "f033f847-0d9c-418c-931d-d7355f4ffcdc",
+            "nodeName": "Send Refinement Callback",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "IGGKZ2EDf6hKifff",
+            "workflowName": "ResourceAnalyzerOmni",
+            "nodeId": "ce189961-b730-4ff3-90a7-649057f078d6",
+            "nodeName": "NormalizeResources",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "IGGKZ2EDf6hKifff",
+            "workflowName": "ResourceAnalyzerOmni",
+            "nodeId": "3ddeaa32-db48-4ed9-8a57-851721414d06",
+            "nodeName": "DetectType",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "IGGKZ2EDf6hKifff",
+            "workflowName": "ResourceAnalyzerOmni",
+            "nodeId": "1b566b3b-b084-4e54-982b-0d9e0a3e95db",
+            "nodeName": "DonwloadImageFile",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "IGGKZ2EDf6hKifff",
+            "workflowName": "ResourceAnalyzerOmni",
+            "nodeId": "7c427d68-29bd-43cd-b2ea-7b3c4548207f",
+            "nodeName": "Code in JavaScript",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "IGGKZ2EDf6hKifff",
+            "workflowName": "ResourceAnalyzerOmni",
+            "nodeId": "74a9000b-63f6-4e11-9412-498dfe7675cf",
+            "nodeName": "SendToWhisper",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "IGGKZ2EDf6hKifff",
+            "workflowName": "ResourceAnalyzerOmni",
+            "nodeId": "1cb8f7dd-1ec8-426a-bf83-f4524fa2f28f",
+            "nodeName": "DonwloadAudioFile",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "PGiiNUclbbE8UCgEiTgZn",
+            "workflowName": "CollabTeams_AITeam_DocsQuery Ollama Cloud",
+            "nodeId": "4c5820e8-5c2f-4ec7-8477-ff60d8d2d695",
+            "nodeName": "ValidateInput",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "PGiiNUclbbE8UCgEiTgZn",
+            "workflowName": "CollabTeams_AITeam_DocsQuery Ollama Cloud",
+            "nodeId": "67995567-312c-4c16-aa29-88a846318581",
+            "nodeName": "BuildContext",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "PGiiNUclbbE8UCgEiTgZn",
+            "workflowName": "CollabTeams_AITeam_DocsQuery Ollama Cloud",
+            "nodeId": "32ebfa7b-5e51-4067-8c5f-e67b05780ef9",
+            "nodeName": "FormatResponse",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "PGiiNUclbbE8UCgEiTgZn",
+            "workflowName": "CollabTeams_AITeam_DocsQuery Ollama Cloud",
+            "nodeId": "d975e23b-0718-4f7d-9509-1ceef7a49877",
+            "nodeName": "QdrantSearch",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "PGiiNUclbbE8UCgEiTgZn",
+            "workflowName": "CollabTeams_AITeam_DocsQuery Ollama Cloud",
+            "nodeId": "ae8f09cb-29db-4178-a7ca-768bb022e041",
+            "nodeName": "EmbedQuestion",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "PGiiNUclbbE8UCgEiTgZn",
+            "workflowName": "CollabTeams_AITeam_DocsQuery Ollama Cloud",
+            "nodeId": "14f6679b-4267-4549-bfaa-8bff5ddd462c",
+            "nodeName": "HTTP Request",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "4FfMSKX4jySc4T6g",
+            "workflowName": "CollabTeams QdrantProxy",
+            "nodeId": "80b55db9-332f-4161-999f-77f4e8f19b88",
+            "nodeName": "QdrantRequest",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "4FfMSKX4jySc4T6g",
+            "workflowName": "CollabTeams QdrantProxy",
+            "nodeId": "e6183dc3-f3ce-4b3a-b041-2df76fd9131e",
+            "nodeName": "dataCleaningGET",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "4FfMSKX4jySc4T6g",
+            "workflowName": "CollabTeams QdrantProxy",
+            "nodeId": "f1b8a701-5431-4d1e-802b-fc9d2ff7a858",
+            "nodeName": "dataCleaningPOST",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "zOwv1tufPD3Ug0s0",
+            "workflowName": "Serenart QdrantProxy",
+            "nodeId": "db40b96f-17e8-4048-9ee9-2ccc24b4e65d",
+            "nodeName": "QdrantRequest",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "zOwv1tufPD3Ug0s0",
+            "workflowName": "Serenart QdrantProxy",
+            "nodeId": "024efaf7-2c66-4a08-9fa5-ce74754bbbc7",
+            "nodeName": "dataCleaningGET",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "zOwv1tufPD3Ug0s0",
+            "workflowName": "Serenart QdrantProxy",
+            "nodeId": "474e7706-0dad-486e-89ed-97e85662fbf3",
+            "nodeName": "dataCleaningPOST",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "jEQaeU5Xb00Yt5uVIRjt9",
+            "workflowName": "Collab Teams Assisted Team Creation Ollama Cloud",
+            "nodeId": "f341f6ed-f4d9-4a99-8ecb-1e473ff8307a",
+            "nodeName": "Validate Assisted Creation Input",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "jEQaeU5Xb00Yt5uVIRjt9",
+            "workflowName": "Collab Teams Assisted Team Creation Ollama Cloud",
+            "nodeId": "82bc64e8-6e1b-4f5a-a0e3-252dfea4453d",
+            "nodeName": "Build Team Design Context",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "jEQaeU5Xb00Yt5uVIRjt9",
+            "workflowName": "Collab Teams Assisted Team Creation Ollama Cloud",
+            "nodeId": "9b596454-ea95-4fee-9f18-c8b48c5de06f",
+            "nodeName": "Design Team with Ollama",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "jEQaeU5Xb00Yt5uVIRjt9",
+            "workflowName": "Collab Teams Assisted Team Creation Ollama Cloud",
+            "nodeId": "5622a891-f070-4a33-ba9c-7c922f4f6a9a",
+            "nodeName": "Validate Team Draft",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "jEQaeU5Xb00Yt5uVIRjt9",
+            "workflowName": "Collab Teams Assisted Team Creation Ollama Cloud",
+            "nodeId": "ea14e07a-8c87-4929-a930-b43c7cfdad23",
+            "nodeName": "Send Team Draft Callback",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "jEQaeU5Xb00Yt5uVIRjt9",
+            "workflowName": "Collab Teams Assisted Team Creation Ollama Cloud",
+            "nodeId": "ead2b7fd-c6c0-4264-aa8c-323fd29e47c5",
+            "nodeName": "Normalize Assisted Creation Failure",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "jEQaeU5Xb00Yt5uVIRjt9",
+            "workflowName": "Collab Teams Assisted Team Creation Ollama Cloud",
+            "nodeId": "2d3f06f6-5358-45dd-a384-c7d0c89c5a31",
+            "nodeName": "Send Failure Callback",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "k9NCUJjlZweOiHH-Qg9GU",
+            "workflowName": "Serenart AITeamDocsUpload",
+            "nodeId": "7e7ed36d-8f0a-4bf3-9bf1-e05234fe04f2",
+            "nodeName": "RestoreParams",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "k9NCUJjlZweOiHH-Qg9GU",
+            "workflowName": "Serenart AITeamDocsUpload",
+            "nodeId": "1c4ac441-a525-4167-b252-13811e59601a",
+            "nodeName": "SpreadsheetToText",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "k9NCUJjlZweOiHH-Qg9GU",
+            "workflowName": "Serenart AITeamDocsUpload",
+            "nodeId": "bc38ac2e-761f-43a3-974b-afeeda241625",
+            "nodeName": "ChunkText",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "k9NCUJjlZweOiHH-Qg9GU",
+            "workflowName": "Serenart AITeamDocsUpload",
+            "nodeId": "df376a37-2eb7-4e72-9a90-8f288327cd33",
+            "nodeName": "PreparePoint",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "k9NCUJjlZweOiHH-Qg9GU",
+            "workflowName": "Serenart AITeamDocsUpload",
+            "nodeId": "bfe857f4-cf52-4512-ab61-915e8efb66c5",
+            "nodeName": "AggregateStats",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "k9NCUJjlZweOiHH-Qg9GU",
+            "workflowName": "Serenart AITeamDocsUpload",
+            "nodeId": "5dbd08b8-f2e0-4cb6-83f8-97c20d8a2b9b",
+            "nodeName": "QdrantUpsert",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "k9NCUJjlZweOiHH-Qg9GU",
+            "workflowName": "Serenart AITeamDocsUpload",
+            "nodeId": "cf677ea0-d7b6-4189-b408-8b749b281dcd",
+            "nodeName": "OllamaEmbed",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "k9NCUJjlZweOiHH-Qg9GU",
+            "workflowName": "Serenart AITeamDocsUpload",
+            "nodeId": "49239065-1679-4b23-8388-b3948c5a5a24",
+            "nodeName": "updateRagStatus",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "k9NCUJjlZweOiHH-Qg9GU",
+            "workflowName": "Serenart AITeamDocsUpload",
+            "nodeId": "dd57e67e-2101-45a4-80e8-a7101210df37",
+            "nodeName": "ProcessObject",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "k9NCUJjlZweOiHH-Qg9GU",
+            "workflowName": "Serenart AITeamDocsUpload",
+            "nodeId": "50ac5b4f-45ca-4442-9050-bc736b408269",
+            "nodeName": "HTTP Request",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "y16fLMohdgYG34gS",
+            "workflowName": "ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "22721d4f-d05e-463a-b2e6-08d131a840b8",
+            "nodeName": "DetectType",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "y16fLMohdgYG34gS",
+            "workflowName": "ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "3ac5346c-c24c-47b1-948e-10491bd36299",
+            "nodeName": "SendImageToMoondream",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "y16fLMohdgYG34gS",
+            "workflowName": "ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "e3826f3a-06cc-4d0d-8500-cec222321eef",
+            "nodeName": "SendAudioToWhisper",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "y16fLMohdgYG34gS",
+            "workflowName": "ResourceAnalyzerOmniSubworkflow",
+            "nodeId": "b1852770-b9cb-4f1f-920e-7ff29ed9df68",
+            "nodeName": "SendDocumentToParser",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "xdz1-FD96NB3flhJ0BWl4",
+            "workflowName": "DiscoverableTeamsGenerator",
+            "nodeId": "1abd9384-836b-40a0-b4cc-bc0ae23afa56",
+            "nodeName": "Code — Build Ollama Prompt",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "xdz1-FD96NB3flhJ0BWl4",
+            "workflowName": "DiscoverableTeamsGenerator",
+            "nodeId": "2172c0ab-d301-427b-9aca-a64d6d84c7e8",
+            "nodeName": "HTTP Request — Call Ollama",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "xdz1-FD96NB3flhJ0BWl4",
+            "workflowName": "DiscoverableTeamsGenerator",
+            "nodeId": "ce817cfd-a4b9-4351-abfb-0311d3d0f413",
+            "nodeName": "Code — Validate & Clean JSON",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "eh8VK8s50C76gCj6J_PS7",
+            "workflowName": "Serenart AITeamsDocsRemoval",
+            "nodeId": "5ca29fd6-54a9-4b70-9235-987413c318a0",
+            "nodeName": "Validate Input",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "eh8VK8s50C76gCj6J_PS7",
+            "workflowName": "Serenart AITeamsDocsRemoval",
+            "nodeId": "26969c7a-d66e-40f6-858e-ed07f1a721c9",
+            "nodeName": "Build Qdrant Body",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "eh8VK8s50C76gCj6J_PS7",
+            "workflowName": "Serenart AITeamsDocsRemoval",
+            "nodeId": "341cc1e6-6f16-4349-b838-faa3ca9d8d92",
+            "nodeName": "Delete from Qdrant",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "eh8VK8s50C76gCj6J_PS7",
+            "workflowName": "Serenart AITeamsDocsRemoval",
+            "nodeId": "dd5e548a-39a0-45c1-a22b-9fa062ca7e8f",
+            "nodeName": "Parse Qdrant Response",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "JLfB8EHXPNp3d29O",
+            "workflowName": "CollabTeaams_AITeam_DocsUpload",
+            "nodeId": "3118d8b1-16b7-44ab-b028-9201aba829db",
+            "nodeName": "RestoreParams",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "JLfB8EHXPNp3d29O",
+            "workflowName": "CollabTeaams_AITeam_DocsUpload",
+            "nodeId": "f53c714d-a74e-4db7-96e6-bda6ea4dfbb9",
+            "nodeName": "SpreadsheetToText",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "JLfB8EHXPNp3d29O",
+            "workflowName": "CollabTeaams_AITeam_DocsUpload",
+            "nodeId": "71abb4e0-62ff-49ef-bf09-476331073a30",
+            "nodeName": "ChunkText",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "JLfB8EHXPNp3d29O",
+            "workflowName": "CollabTeaams_AITeam_DocsUpload",
+            "nodeId": "6d21775e-8a63-4786-a0e8-63419c42aa6d",
+            "nodeName": "PreparePoint",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "JLfB8EHXPNp3d29O",
+            "workflowName": "CollabTeaams_AITeam_DocsUpload",
+            "nodeId": "7e5d230c-8711-4394-a00d-79d88b3462cc",
+            "nodeName": "AggregateStats",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "JLfB8EHXPNp3d29O",
+            "workflowName": "CollabTeaams_AITeam_DocsUpload",
+            "nodeId": "8b09d88d-fadd-4d41-a28d-4c86b842b59d",
+            "nodeName": "QdrantUpsert",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "JLfB8EHXPNp3d29O",
+            "workflowName": "CollabTeaams_AITeam_DocsUpload",
+            "nodeId": "a619dc17-1fbb-43e8-98ba-80d2da5aed61",
+            "nodeName": "OllamaEmbed",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "JLfB8EHXPNp3d29O",
+            "workflowName": "CollabTeaams_AITeam_DocsUpload",
+            "nodeId": "ee595010-0951-4185-a202-9c9ef4f671bb",
+            "nodeName": "updateRagStatus",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "JLfB8EHXPNp3d29O",
+            "workflowName": "CollabTeaams_AITeam_DocsUpload",
+            "nodeId": "4b956e9f-eb36-4d96-b093-b8e35e8632e2",
+            "nodeName": "ProcessObject",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "JLfB8EHXPNp3d29O",
+            "workflowName": "CollabTeaams_AITeam_DocsUpload",
+            "nodeId": "0c05af65-a420-47a4-bdf0-29409f2b65ca",
+            "nodeName": "HTTP Request",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "kg8b2vTEbciJxnMf",
+            "workflowName": "CollabTeams_AITeam_DocsQuery",
+            "nodeId": "97d09df0-6add-40f3-b5fb-670dd581e2e0",
+            "nodeName": "ValidateInput",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "kg8b2vTEbciJxnMf",
+            "workflowName": "CollabTeams_AITeam_DocsQuery",
+            "nodeId": "e3f0da8f-4714-4da0-88ea-c22051fbd155",
+            "nodeName": "BuildContext",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "kg8b2vTEbciJxnMf",
+            "workflowName": "CollabTeams_AITeam_DocsQuery",
+            "nodeId": "d53b79b7-30dc-4db8-b9ad-3378a58982ab",
+            "nodeName": "FormatResponse",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "kg8b2vTEbciJxnMf",
+            "workflowName": "CollabTeams_AITeam_DocsQuery",
+            "nodeId": "e980c440-8c5c-4b67-a4b8-2e4062dd44a3",
+            "nodeName": "QdrantSearch",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "kg8b2vTEbciJxnMf",
+            "workflowName": "CollabTeams_AITeam_DocsQuery",
+            "nodeId": "c401537c-7b1e-4268-b2d7-6ed935168ad4",
+            "nodeName": "EmbedQuestion",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "kg8b2vTEbciJxnMf",
+            "workflowName": "CollabTeams_AITeam_DocsQuery",
+            "nodeId": "b267b102-c242-41fb-b2a1-393a5f1d66e2",
+            "nodeName": "HTTP Request",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "jN4DwmbSuc7zltO7",
+            "workflowName": "CollabTeams_AITeam_DocsRemoval",
+            "nodeId": "402e211b-0b94-476e-a2df-c581c33dadaf",
+            "nodeName": "Validate Input",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "jN4DwmbSuc7zltO7",
+            "workflowName": "CollabTeams_AITeam_DocsRemoval",
+            "nodeId": "90d3788c-b76b-495e-8f3f-af83c890d276",
+            "nodeName": "Build Qdrant Body",
+            "nodeType": "n8n-nodes-base.code"
+          },
+          {
+            "kind": "node",
+            "workflowId": "jN4DwmbSuc7zltO7",
+            "workflowName": "CollabTeams_AITeam_DocsRemoval",
+            "nodeId": "23cd68f9-24c3-463c-9962-b182f28ff590",
+            "nodeName": "Delete from Qdrant",
+            "nodeType": "n8n-nodes-base.httpRequest"
+          },
+          {
+            "kind": "node",
+            "workflowId": "jN4DwmbSuc7zltO7",
+            "workflowName": "CollabTeams_AITeam_DocsRemoval",
+            "nodeId": "d9fbb9a3-0c03-46da-ae66-38296f7eec7c",
+            "nodeName": "Parse Qdrant Response",
+            "nodeType": "n8n-nodes-base.code"
+          }
+        ]
+      }
+    ]
+  },
+  "Instance Risk Report": {
+    "risk": "instance",
+    "sections": [
+      {
+        "title": "Unprotected webhooks in instance",
+        "description": "This webhook node has the \"Authentication\" field set to \"None\" and is not directly connected to a node to validate the payload. Every unprotected webhook allows your workflow to be called by any third party who knows the webhook URL.",
+        "recommendation": "Consider setting the \"Authentication\" field to an option other than \"None\", or validating the payload with one of the following nodes: n8n-nodes-base.if,n8n-nodes-base.switch,n8n-nodes-base.code,n8n-nodes-base.function,n8n-nodes-base.functionItem.",
+        "location": [
+          {
+            "kind": "node",
+            "workflowId": "Q9XIuPVKXEEbMLyPczFbR",
+            "workflowName": "OllamaProxy",
+            "nodeId": "04d0735e-9acc-4fa8-869d-33b6c7f4b83a",
+            "nodeName": "OllamaIn",
+            "nodeType": "n8n-nodes-base.webhook"
+          }
+        ]
+      },
+      {
+        "title": "Outdated instance",
+        "description": "This n8n instance is outdated. Currently at version 2.4.6, missing 46 updates.",
+        "recommendation": "Consider updating this n8n instance to the latest version to prevent security vulnerabilities.",
+        "nextVersions": [
+          {
+            "name": "3.5.6",
+            "createdAt": "2026-12-10T09:47:40.071Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n356?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "3.4.5",
+            "createdAt": "2026-12-07T09:49:27.241Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n345?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>core functionality</strong> and <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.49.9",
+            "createdAt": "2026-11-30T18:13:39.364Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2499?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.48.8",
+            "createdAt": "2026-11-23T16:29:46.767Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2488?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>core functionality</strong> and <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.47.7",
+            "createdAt": "2026-11-16T09:38:57.277Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2477?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.46.7",
+            "createdAt": "2026-11-09T09:34:04.281Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2467?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.45.7",
+            "createdAt": "2026-11-02T14:21:03.039Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2457?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>core functionality</strong> and <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.44.7",
+            "createdAt": "2026-10-26T07:51:45.892Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2447?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>node enhancements</strong> and <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.43.8",
+            "createdAt": "2026-10-19T09:34:09.352Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2438?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.42.7",
+            "createdAt": "2026-10-12T09:39:17.197Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2427?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>core functionality</strong> and <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.41.7",
+            "createdAt": "2026-10-05T09:33:35.809Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2417?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>core functionality</strong> and <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.40.7",
+            "createdAt": "2026-09-25T09:54:38.221Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2407?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.39.10",
+            "createdAt": "2026-09-21T16:10:59.728Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n23910?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.38.7",
+            "createdAt": "2026-09-14T09:47:17.757Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2387?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.37.11",
+            "createdAt": "2026-09-08T10:02:20.186Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": null,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n23711?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": ""
+          },
+          {
+            "name": "2.36.9",
+            "createdAt": "2026-08-31T13:46:48.731Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2369?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.35.7",
+            "createdAt": "2026-08-24T11:07:44.794Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2357?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.34.6",
+            "createdAt": "2026-08-17T09:59:47.776Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2346?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>node enhancements</strong> and <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.33.7",
+            "createdAt": "2026-08-07T18:54:38.492Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2337?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.32.7",
+            "createdAt": "2026-08-03T09:51:43.471Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2327?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.31.7",
+            "createdAt": "2026-07-28T09:26:57.285Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2317?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.30.8",
+            "createdAt": "2026-07-20T10:19:38.094Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2308?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.29.11",
+            "createdAt": "2026-07-14T08:59:53.094Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n22911?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>node enhancements</strong>, <strong>core functionality</strong> and <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.28.7",
+            "createdAt": "2026-07-07T08:32:34.271Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2287?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.27.5",
+            "createdAt": "2026-06-29T12:26:26.062Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2275?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.26.9",
+            "createdAt": "2026-06-22T14:02:16.820Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2269?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>core functionality</strong> and <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.25.7",
+            "createdAt": "2026-06-15T13:33:09.743Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2257?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.23.4",
+            "createdAt": "2026-06-08T12:59:04.868Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2234?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.22.6",
+            "createdAt": "2026-06-01T12:40:26.224Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2226?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>core functionality</strong> and <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.21.8",
+            "createdAt": "2026-05-27T09:24:06.175Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2218?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.20.12",
+            "createdAt": "2026-05-19T13:05:34.021Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n22012?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.19.5",
+            "createdAt": "2026-05-08T11:33:00.916Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2195?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.18.7",
+            "createdAt": "2026-05-04T13:08:04.212Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2187?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.17.8",
+            "createdAt": "2026-04-28T12:28:35.839Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2178?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.16.2",
+            "createdAt": "2026-04-20T12:13:36.846Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2162?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.15.1",
+            "createdAt": "2026-04-13T17:13:47.225Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2151?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>node enhancements</strong> and <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.14.2",
+            "createdAt": "2026-04-07T09:08:21.602Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2142?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.13.4",
+            "createdAt": "2026-03-26T10:42:34.676Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2134?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.12.3",
+            "createdAt": "2026-03-20T11:06:52.875Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2123?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.11.4",
+            "createdAt": "2026-03-17T12:10:03.477Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2114?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>bug fixes</strong>"
+          },
+          {
+            "name": "2.10.4",
+            "createdAt": "2026-03-06T12:56:53.771Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n2104?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>core functionality</strong>"
+          },
+          {
+            "name": "2.9.4",
+            "createdAt": "2026-02-27T14:33:07.589Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n294?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>core functionality</strong>"
+          },
+          {
+            "name": "2.8.4",
+            "createdAt": "2026-02-23T14:51:25.115Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n284?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>core functionality</strong>"
+          },
+          {
+            "name": "2.7.5",
+            "createdAt": "2026-02-13T18:38:29.816Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n275?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>node enhancements</strong> and <strong>core functionality</strong>"
+          },
+          {
+            "name": "2.6.4",
+            "createdAt": "2026-02-09T09:26:44.976Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n264?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>node enhancements</strong> and <strong>core functionality</strong>"
+          },
+          {
+            "name": "2.4.8",
+            "createdAt": "2026-02-02T14:05:50.586Z",
+            "hasSecurityIssue": null,
+            "hasSecurityFix": null,
+            "securityIssueFixVersion": null,
+            "hasBreakingChange": false,
+            "documentationUrl": "https://docs.n8n.io/release-notes/#n8n248?utm_source=n8n_app&utm_medium=instance_upgrade_releases",
+            "nodes": [],
+            "description": "Includes <strong>core functionality</strong>"
+          }
+        ]
+      },
+      {
+        "title": "Security settings",
+        "description": "This n8n instance has the following security settings.",
+        "recommendation": "Consider adjusting the security settings for your n8n instance based on your needs. See: https://docs.n8n.io/hosting/configuration/environment-variables/",
+        "settings": {
+          "features": {
+            "communityPackagesEnabled": true,
+            "versionNotificationsEnabled": true,
+            "templatesEnabled": true,
+            "publicApiEnabled": true
+          },
+          "nodes": {
+            "nodesExclude": "n8n-nodes-base.executeCommand, n8n-nodes-base.localFileTrigger, n8n-nodes-base.e2eTest",
+            "nodesInclude": "none"
+          },
+          "telemetry": {
+            "diagnosticsEnabled": true
+          }
+        }
+      }
+    ]
+  },
+  "Filesystem Risk Report": {
+    "risk": "filesystem",
+    "sections": [
+      {
+        "title": "Nodes that interact with the filesystem",
+        "description": "These nodes read from and write to any accessible file in the host filesystem. Sensitive file content may be manipulated through a node operation.",
+        "recommendation": "Consider protecting any sensitive files in the host filesystem, or refactoring the workflow so that it does not require host filesystem interaction.",
+        "location": [
+          {
+            "kind": "node",
+            "workflowId": "k9NCUJjlZweOiHH-Qg9GU",
+            "workflowName": "Serenart AITeamDocsUpload",
+            "nodeId": "f550d6bd-fd04-4038-a98b-494ac2072c67",
+            "nodeName": "SpreadsheetFile",
+            "nodeType": "n8n-nodes-base.spreadsheetFile"
+          },
+          {
+            "kind": "node",
+            "workflowId": "JLfB8EHXPNp3d29O",
+            "workflowName": "CollabTeaams_AITeam_DocsUpload",
+            "nodeId": "9f4c782b-aba0-4d72-98d8-63354c71d8e9",
+            "nodeName": "SpreadsheetFile",
+            "nodeType": "n8n-nodes-base.spreadsheetFile"
+          }
+        ]
+      }
+    ]
+  }
+}
